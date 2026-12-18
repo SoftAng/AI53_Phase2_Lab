@@ -6,18 +6,15 @@ At each milestone, copy the observed results under **Checkpoint**, then answer t
 
 ### Checkpoint 1 · Evidence
 
-- GitHub repository URL:
-- Expected model version:
-- Three class labels:
-- First pushed commit SHA:
-
-### Question 1 · Explanation
-
-Answer:
 - GitHub repository URL: https://github.com/SoftAng/ai53-leaf-phase2.git
 - Expected model version: phase1-reference-v1
 - Three class labels: angular_leaf_spot, bean_rust, healthy
 - First pushed commit SHA: d7c8a52623b4e817b06f411e9b0dfa2820fb7ea8
+
+### Question 1 · Explanation
+
+Answer:
+La version identifie le modèle entraîné utilisé. Le SHA Git identifie précisément le commit, c’est-à-dire l’instantané des fichiers enregistré dans le dépôt.
 
 ## Milestone 2 · Serve predictions with FastAPI
 
@@ -30,7 +27,7 @@ Answer:
     "label": "angular_leaf_spot",
     "confidence": 0.5016346573829651,
     "model_version": "phase1-reference-v1"
-  }
+  }```
 
 ### Question 2 · Explanation
 
