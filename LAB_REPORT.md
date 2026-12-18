@@ -44,9 +44,9 @@ Answer:
 - Local API test count: 7 passed
 - Actions run source (`main`, `PULL REQUEST` or `UNAVAILABLE`): main
 - Actions run URL: https://github.com/SoftAng/ai53-leaf-phase2/actions/runs/50347163202
-- `tests` job status: pass
+- `tests` job status: PASS
 - `docker-build` job status: PASS
-- Container smoke result or first failed CI step: pass
+- Container smoke result or first failed CI step: PASS
 
 For the two job statuses, use `PASS`, `FAIL`, `PENDING`, `SKIPPED`, `CANCELLED` or `UNAVAILABLE`. Use `SKIPPED` when Actions shows that a job was skipped. Use `UNAVAILABLE` for missing CI evidence.
 
