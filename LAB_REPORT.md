@@ -27,7 +27,8 @@ La version identifie le modèle entraîné utilisé. Le SHA Git identifie préci
     "label": "angular_leaf_spot",
     "confidence": 0.5016346573829651,
     "model_version": "phase1-reference-v1"
-  }```
+  }
+  ```
 
 ### Question 2 · Explanation
 
@@ -44,7 +45,7 @@ Answer:
 - Actions run source (`main`, `PULL REQUEST` or `UNAVAILABLE`): main
 - Actions run URL: https://github.com/SoftAng/ai53-leaf-phase2/actions/runs/50347163202
 - `tests` job status: pass
-- `docker-build` job status: pass
+- `docker-build` job status: PASS
 - Container smoke result or first failed CI step: pass
 
 For the two job statuses, use `PASS`, `FAIL`, `PENDING`, `SKIPPED`, `CANCELLED` or `UNAVAILABLE`. Use `SKIPPED` when Actions shows that a job was skipped. Use `UNAVAILABLE` for missing CI evidence.
