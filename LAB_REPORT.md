@@ -14,17 +14,28 @@ At each milestone, copy the observed results under **Checkpoint**, then answer t
 ### Question 1 · Explanation
 
 Answer:
+- GitHub repository URL: https://github.com/SoftAng/ai53-leaf-phase2.git
+- Expected model version: phase1-reference-v1
+- Three class labels: angular_leaf_spot, bean_rust, healthy
+- First pushed commit SHA: d7c8a52623b4e817b06f411e9b0dfa2820fb7ea8
 
 ## Milestone 2 · Serve predictions with FastAPI
 
 ### Checkpoint 2 · Evidence
 
-- Final API test count after TODO 1:
+- Final API test count after TODO 1: 7 passed
 - Browser prediction JSON for `data/current/leaf-01.jpg` (`UNAVAILABLE` and the error shown if the page gives no prediction):
+  ```json
+  {
+    "label": "angular_leaf_spot",
+    "confidence": 0.5016346573829651,
+    "model_version": "phase1-reference-v1"
+  }
 
 ### Question 2 · Explanation
 
 Answer:
+- /health vérifie que le service répond. /ready vérifie en plus que le modèle est chargé et renvoie sa version. La version dans la prédiction permet d’identifier le modèle qui a produit le résultat.
 
 ## Milestone 3 · Run tests and build in GitHub Actions
 
