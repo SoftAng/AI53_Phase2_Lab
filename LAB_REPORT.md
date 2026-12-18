@@ -41,37 +41,39 @@ Answer:
 
 ### Checkpoint 3 · Evidence
 
-- Local branch:
-- Local commit SHA:
-- Local API test count:
-- Actions run source (`main`, `PULL REQUEST` or `UNAVAILABLE`):
-- Actions run URL:
-- `tests` job status:
-- `docker-build` job status:
-- Container smoke result or first failed CI step:
+- Local branch: main
+- Local commit SHA: dde7bc257abf61bf10eb24e0ec003a3590520015
+- Local API test count: 7 passed
+- Actions run source (`main`, `PULL REQUEST` or `UNAVAILABLE`): main
+- Actions run URL: https://github.com/SoftAng/ai53-leaf-phase2/actions/runs/50347163202
+- `tests` job status: pass
+- `docker-build` job status: pass
+- Container smoke result or first failed CI step: pass
 
 For the two job statuses, use `PASS`, `FAIL`, `PENDING`, `SKIPPED`, `CANCELLED` or `UNAVAILABLE`. Use `SKIPPED` when Actions shows that a job was skipped. Use `UNAVAILABLE` for missing CI evidence.
 
 ### Question 3 · Explanation
 
 Answer:
+needs: tests garantit que le job docker-build ne s’exécute qu’après la réussite du job tests. Vérifier le run sur main après la fusion confirme que le commit présent sur main passe la CI et peut servir de commit de référence pour le staging.
 
 ## Milestone 4 · Verify a staging release
 
 ### Checkpoint 4 · Evidence
 
-- Mode (`RENDER` or `LOCAL`):
-- Target URL:
-- Tested commit SHA:
-- Expected model version from Checkpoint 1:
-- Observed model version from `/ready` (`UNAVAILABLE` if it returned none):
-- Smoke check result (`PASS` or `FAIL`):
-- First error, if any:
-- Earlier Render attempt, if switching to local (URL if available and reason for switching):
+- Mode (`RENDER` or `LOCAL`): RENDER
+- Target URL: https://ai53-leaf-thierry.onrender.com/
+- Tested commit SHA: dde7bc257abf61bf10eb24e0ec003a3590520015
+- Expected model version from Checkpoint 1: phase1-reference-v1
+- Observed model version from `/ready` (`UNAVAILABLE` if it returned none): phase1-reference-v1
+- Smoke check result (`PASS` or `FAIL`): pass
+- First error, if any: None
+- Earlier Render attempt, if switching to local (URL if available and reason for switching): no just on Render
 
 ### Question 4 · Explanation
 
 Answer:
+Non, je n’approuverais pas le déploiement. Une réponse 200 de /health confirme seulement que le service répond. Je vérifierais d’abord la version renvoyée par /ready et le SHA du commit déployé sur Render par rapport au Checkpoint 3, puis je vérifierais que le bon modèle est chargé.
 
 ## Milestone 5 · Compare input distributions
 
