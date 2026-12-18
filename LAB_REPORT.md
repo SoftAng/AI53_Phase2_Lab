@@ -66,9 +66,9 @@ needs: tests garantit que le job docker-build ne s’exécute qu’après la ré
 - Tested commit SHA: dde7bc257abf61bf10eb24e0ec003a3590520015
 - Expected model version from Checkpoint 1: phase1-reference-v1
 - Observed model version from `/ready` (`UNAVAILABLE` if it returned none): phase1-reference-v1
-- Smoke check result (`PASS` or `FAIL`): pass
+- Smoke check result (`PASS` or `FAIL`): PASS
 - First error, if any: None
-- Earlier Render attempt, if switching to local (URL if available and reason for switching): no just on Render
+- Earlier Render attempt, if switching to local (URL if available and reason for switching): Not applicable — stayed on Render
 
 ### Question 4 · Explanation
 
@@ -83,11 +83,12 @@ Fill each row from its own `summary.json`. Use the file from the CURRENT report 
 
 | Batch | Reference mean (`reference_mean`) | Batch mean (`current_mean`) | Method | Score | Threshold | Result (`DRIFT` or `NO DRIFT`) |
 | --- | --- | --- | --- | --- | --- | --- |
-| `CURRENT` | | | | | | |
-| `SHIFTED` | | | | | | |
+| `CURRENT` | 0.4724440528104574 | 0.47574189751633994 | K-S p_value | 0.8079631540901643 | 0.05 | NO DRIFT |
+| `SHIFTED` | 0.4724440528104574 | 0.16466240836601304 | K-S p_value | 1.6911233892144742e-17 | 0.05 | DRIFT |
 
-- Final full test count:
+- Final full test count: 9 passed
 
 ### Question 5 · Explanation
 
 Answer:
+Pour CURRENT, la p-value (0.8079631540901643) est supérieure au seuil de 0.05 : aucun drift de luminosité n’est détecté. Pour SHIFTED, la p-value (1.6911233892144742e-17) est inférieure au seuil : le drift est détecté. Un mauvais éclairage, une exposition différente de l’appareil photo ou des ombres peuvent modifier la luminosité. Les étiquettes réelles sont nécessaires pour comparer les prédictions aux bonnes réponses et mesurer la précision ; le drift des entrées ne révèle pas à lui seul si le modèle prédit correctement.
